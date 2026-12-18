@@ -1,27 +1,54 @@
-# TicTacToe
+# Angular Tic-Tac-Toe
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 12.2.7.
+**Two-player tic-tac-toe in Angular: players take turns on a 3×3 board, the app checks every row, column and diagonal for a win, and calls a draw when the board is full.**
 
-## Development server
+![Angular](https://img.shields.io/badge/Angular_12-DD0031?logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)
+![Font Awesome](https://img.shields.io/badge/Font_Awesome-528DD7?logo=fontawesome&logoColor=white)
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+**[Live demo](https://gokulstictactoe.netlify.app/)**
 
-## Code scaffolding
+<!-- Add a screenshot here once you have one, e.g. ![Tic-Tac-Toe](docs/screenshot.png) -->
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Features
 
-## Build
+- Two players on one screen, with the current player shown above the board
+- Win detection across all 3 rows, 3 columns and 2 diagonals
+- Draw detection when all 9 cells are filled
+- Toast messages for a filled cell, a win or a draw (ngx-toastr)
+- Reload button to start a new game
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## How it works
 
-## Running unit tests
+```mermaid
+flowchart LR
+    C["Cell click"] --> H["handleClick()<br/>place circle or cross"]
+    H --> W["isWinner()<br/>8 winning lines"]
+    H --> D["isDrawCheck()"]
+    W --> R["Game over panel<br/>Reload Game"]
+    D --> R
+    B["IconComponent"] -.->|"draws each cell"| C
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+The board is a 9-item array in `AppComponent`. `IconComponent` renders each cell as a circle, a cross or an empty marker using Font Awesome icons.
 
-## Running end-to-end tests
+## Getting started
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+Angular 12 builds best on Node 14 or 16.
 
-## Further help
+```bash
+git clone https://github.com/koolgokul22/AngularTicTacToe.git
+cd AngularTicTacToe
+npm install
+npm start                       # http://localhost:4200
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## Project structure
+
+```
+src/app/
+  app.component.ts           board state, win and draw checks
+  app.component.html         board and game-over panel
+  components/icon/           circle, cross or empty cell icon
+```
