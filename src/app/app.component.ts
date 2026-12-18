@@ -19,8 +19,6 @@ export class AppComponent {
   constructor(private toastr : ToastrService){}
 
     handleClick(itemNumber: number){
-      this.countClicks = this.countClicks+1;
-
       if(this.isDraw){
         return this.toastr.warning("Game is a Draw!")
       }
@@ -32,6 +30,7 @@ export class AppComponent {
       if(this.itemArray[itemNumber] === 'empty'){
         this.itemArray[itemNumber] = this.isCross ? 'cross' : 'circle';
         this.isCross = !this.isCross;
+        this.countClicks = this.countClicks+1;
       }
 
       else{
