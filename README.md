@@ -2,6 +2,7 @@
 
 **Two-player tic-tac-toe in Angular: players take turns on a 3×3 board, the app checks every row, column and diagonal for a win, and calls a draw when the board is full.**
 
+[![CI](https://github.com/koolgokul22/AngularTicTacToe/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/koolgokul22/AngularTicTacToe/actions/workflows/ci.yml)
 ![Angular](https://img.shields.io/badge/Angular_12-DD0031?logo=angular&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)
@@ -43,6 +44,14 @@ cd AngularTicTacToe
 npm install
 npm start                       # http://localhost:4200
 ```
+
+## Tests
+
+```bash
+npx ng test --watch=false        # Karma + Jasmine, needs Chrome
+```
+
+The specs play real games against the component: turns alternate, a filled cell is ignored, wins on a row, a column and both diagonals, a draw only after nine moves with no winner, a ninth-move win counts as a win, and reload clears the board. GitHub Actions builds the app and runs them on every push and pull request.
 
 ## Project structure
 
