@@ -46,4 +46,12 @@ describe('IconComponent', () => {
     expect(iconClasses()).not.toContain('text-warning');
     expect(iconClasses()).toContain('icon');
   });
+
+  it('shows the fallback text for an unknown icon name', () => {
+    component.iconName = 'triangle';
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('fa-icon')).toBeNull();
+    expect(el.textContent).toContain('Something Wrong!');
+  });
 });
